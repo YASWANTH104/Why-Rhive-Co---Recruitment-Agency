@@ -81,13 +81,13 @@ const IndustrySolutions = () => {
   const traveledPathHeight = arrowPosition + 12; // 12px is the dot radius
 
   return (
-    <section className="w-full flex bg-white min-h-[80vh]">
+    <section className="w-full flex flex-col lg:flex-row bg-white min-h-[80vh]">
       {/* Left Side - Industry Categories with Sliding Arrow */}
-      <div className="w-1/2 bg-white p-12 flex items-center justify-center bg-gray-100">
+      <div className="w-full lg:w-1/2 bg-gray-100 p-6 sm:p-8 lg:p-12 flex items-center justify-center">
         <ScrollAnimation>
           <div className="max-w-md">
-            <h3 className="text-blue-600 text-lg font-semibold mb-4">Industry solutions</h3>
-            <h2 className="text-3xl font-bold text-gray-900 mb-8">Our solutions tailored for your industry</h2>
+            <h3 className="text-blue-600 text-base sm:text-lg font-semibold mb-4">Industry solutions</h3>
+            <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-gray-900 mb-6 sm:mb-8">Our solutions tailored for your industry</h2>
             
             {/* Industry List with Sliding Arrow */}
             <div className="relative">
@@ -107,7 +107,7 @@ const IndustrySolutions = () => {
               ></div>
               
               {/* Industry Items */}
-              <div className="ml-12 space-y-6">
+              <div className="ml-8 sm:ml-10 lg:ml-12 space-y-4 sm:space-y-6">
                 {industryData.map((industry, index) => (
                   <div
                     key={industry.id}
@@ -117,7 +117,7 @@ const IndustrySolutions = () => {
                         : 'text-black'
                     }`}
                   >
-                    <span className="text-lg">{industry.name}</span>
+                    <span className="text-base sm:text-lg">{industry.name}</span>
                   </div>
                 ))}
               </div>
@@ -127,7 +127,7 @@ const IndustrySolutions = () => {
       </div>
 
       {/* Right Side - Dynamic Content */}
-      <div className="w-1/2 bg-blue-900 p-12 flex items-center overflow-hidden">
+      <div className="w-full lg:w-1/2 bg-blue-900 p-6 sm:p-8 lg:p-12 flex items-center overflow-hidden">
         <div 
           className={`max-w-lg text-white transition-all duration-500 ease-in-out ${
             isSliding 
@@ -137,27 +137,27 @@ const IndustrySolutions = () => {
               : 'transform translate-x-0 opacity-100'
           }`}
         >
-          <h2 className="text-4xl font-bold mb-4 text-left">{industryData[activeIndex].title}</h2>
-          <p className="text-xl text-blue-100 mb-6 text-left">{industryData[activeIndex].subtitle}</p>
-          <p className="text-blue-200 mb-8 leading-relaxed text-left">{industryData[activeIndex].description}</p>
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-4 text-left">{industryData[activeIndex].title}</h2>
+          <p className="text-lg sm:text-xl text-blue-100 mb-6 text-left">{industryData[activeIndex].subtitle}</p>
+          <p className="text-blue-200 mb-6 sm:mb-8 leading-relaxed text-left text-sm sm:text-base">{industryData[activeIndex].description}</p>
           
           {/* Image */}
-          <div className="mb-8">
+          <div className="mb-6 sm:mb-8">
             <img 
               src={industryData[activeIndex].image} 
               alt={industryData[activeIndex].title}
-              className="w-full h-48 object-cover rounded-lg"
+              className="w-full h-40 sm:h-48 object-cover rounded-lg"
             />
           </div>
           
           {/* Similar Companies */}
           <div>
-            <h4 className="text-lg font-semibold mb-4">Similar companies</h4>
-            <div className="flex flex-wrap gap-4">
+            <h4 className="text-base sm:text-lg font-semibold mb-3 sm:mb-4">Similar companies</h4>
+            <div className="flex flex-wrap gap-2 sm:gap-4">
               {industryData[activeIndex].similarCompanies.map((company, index) => (
                 <div 
                   key={index}
-                  className="bg-white bg-opacity-10 px-4 py-2 rounded-lg text-sm font-medium"
+                  className="bg-white bg-opacity-10 px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-medium"
                 >
                   {company}
                 </div>

@@ -8,6 +8,9 @@ import WhyRhiveCo from './pages/WhyRhiveCo';
 import Demo from './pages/Demo';
 import Login from './pages/Login';
 import Register from './pages/Register';
+import Admin from './pages/Admin';
+import Products from './pages/Products';
+import PostJob from './PostJob';
 
 function App() {
   return (
@@ -20,6 +23,9 @@ function App() {
         <Route path="/demo" element={<Demo />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
+        <Route path="/admin" element={<Admin />} />
+        <Route path='/products' element={<Products />} />
+        <Route path="/post-job" element={<PostJob/>}/>
       </Routes>
     </div>
   );

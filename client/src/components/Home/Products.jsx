@@ -52,21 +52,21 @@ const Products = () => {
           </ScrollAnimation>
 
           {/* Products Grid */}
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {products.map((product, index) => (
               <ScrollAnimation key={product.id} delay={index * 0.2}>
                 <div 
-                  className={`${product.color} border-2 rounded-xl p-8 hover:shadow-lg transition-all duration-300 hover:-translate-y-1 ${product.text} h-full flex flex-col`}
+                  className={`${product.color} border-2 rounded-xl p-4 sm:p-6 lg:p-8 hover:shadow-lg transition-all duration-300 hover:-translate-y-1 ${product.text} h-full flex flex-col`}
                 >
                   <div className="text-center flex flex-col h-full">
-                    <img src={product.image} alt={product.title} className="w-full h-auto mb-5" />
-                    <h3 className="text-2xl font-bold  mb-3 text-left">
+                    <img src={product.image} alt={product.title} className="w-full h-auto mb-4 sm:mb-5" />
+                    <h3 className="text-xl sm:text-2xl font-bold mb-2 sm:mb-3 text-left">
                       {product.title}
                     </h3>
-                    <h4 className="text-lg font-semibold  mb-1 text-left">
+                    <h4 className="text-base sm:text-lg font-semibold mb-1 text-left">
                       {product.subtitle}
                     </h4>
-                    <p className="leading-relaxed text-left flex-grow">
+                    <p className="text-sm sm:text-base leading-relaxed text-left flex-grow">
                       {product.description}
                     </p>
                   </div>
@@ -77,34 +77,34 @@ const Products = () => {
 
           {/* Additional Features */}
           <ScrollAnimation delay={0.6}>
-            <div className="mt-16 grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="mt-12 sm:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
               <div className="text-center">
-                <div className="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <span className="text-2xl">⚡</span>
+                <div className="bg-blue-100 w-12 h-12 sm:w-16 sm:h-16 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4">
+                  <span className="text-xl sm:text-2xl">⚡</span>
                 </div>
-                <h4 className="font-semibold text-gray-900 mb-2">Fast Results</h4>
-                <p className="text-sm text-gray-600">Get detailed reports within 120 minutes</p>
+                <h4 className="font-semibold text-gray-900 mb-2 text-sm sm:text-base">Fast Results</h4>
+                <p className="text-xs sm:text-sm text-gray-600">Get detailed reports within 120 minutes</p>
               </div>
               <div className="text-center">
-                <div className="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <span className="text-2xl">👥</span>
+                <div className="bg-green-100 w-12 h-12 sm:w-16 sm:h-16 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4">
+                  <span className="text-xl sm:text-2xl">👥</span>
                 </div>
-                <h4 className="font-semibold text-gray-900 mb-2">Expert Network</h4>
-                <p className="text-sm text-gray-600">Access to vetted professionals from top companies</p>
+                <h4 className="font-semibold text-gray-900 mb-2 text-sm sm:text-base">Expert Network</h4>
+                <p className="text-xs sm:text-sm text-gray-600">Access to vetted professionals from top companies</p>
               </div>
               <div className="text-center">
-                <div className="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <span className="text-2xl">🎥</span>
+                <div className="bg-purple-100 w-12 h-12 sm:w-16 sm:h-16 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4">
+                  <span className="text-xl sm:text-2xl">🎥</span>
                 </div>
-                <h4 className="font-semibold text-gray-900 mb-2">Transparent Process</h4>
-                <p className="text-sm text-gray-600">Interviews conducted on camera with full visibility</p>
+                <h4 className="font-semibold text-gray-900 mb-2 text-sm sm:text-base">Transparent Process</h4>
+                <p className="text-xs sm:text-sm text-gray-600">Interviews conducted on camera with full visibility</p>
               </div>
               <div className="text-center">
-                <div className="bg-orange-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <span className="text-2xl">📈</span>
+                <div className="bg-orange-100 w-12 h-12 sm:w-16 sm:h-16 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4">
+                  <span className="text-xl sm:text-2xl">📈</span>
                 </div>
-                <h4 className="font-semibold text-gray-900 mb-2">Scalable Solution</h4>
-                <p className="text-sm text-gray-600">Handle multiple interviews simultaneously</p>
+                <h4 className="font-semibold text-gray-900 mb-2 text-sm sm:text-base">Scalable Solution</h4>
+                <p className="text-xs sm:text-sm text-gray-600">Handle multiple interviews simultaneously</p>
               </div>
             </div>
           </ScrollAnimation>

@@ -38,9 +38,9 @@ const Navbar = () => {
                   Why Rhive Co?
                 </a>
 
-                <a href="#products" className="text-gray-600 hover:text-gray-900 px-3 py-2 text-sm font-medium transition-colors duration-200">
+                <Link to="/products" className="text-gray-600 hover:text-gray-900 px-3 py-2 text-sm font-medium transition-colors duration-200">
                   Products
-                </a>
+                </Link>
                 <a href="#solutions" className="text-gray-600 hover:text-gray-900 px-3 py-2 text-sm font-medium transition-colors duration-200">
                   Solutions
                 </a>
@@ -93,35 +93,46 @@ const Navbar = () => {
         {/* Mobile Navigation */}
         {isMenuOpen && (
           <div className="md:hidden w-full">
-            <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white border-t border-gray-100 w-full">
-              <a href="/why-rhive-co" target="_blank" rel="noopener noreferrer" className="text-gray-600 hover:text-gray-900 block px-3 py-2 text-base font-medium">
+            <div className="px-4 pt-2 pb-4 space-y-2 bg-white border-t border-gray-100 w-full">
+              <a href="/why-rhive-co" target="_blank" rel="noopener noreferrer" className="text-gray-600 hover:text-gray-900 block px-3 py-2 text-base font-medium" onClick={() => setIsMenuOpen(false)}>
                 Why Rhive Co
               </a>
-              <a href="#products" className="text-gray-600 hover:text-gray-900 block px-3 py-2 text-base font-medium">
+              <Link to="/products" className="text-gray-600 hover:text-gray-900 block px-3 py-2 text-base font-medium" onClick={() => setIsMenuOpen(false)}>
                 Products
-              </a>
-              <a href="#solutions" className="text-gray-600 hover:text-gray-900 block px-3 py-2 text-base font-medium">
+              </Link>
+              <a href="#solutions" className="text-gray-600 hover:text-gray-900 block px-3 py-2 text-base font-medium" onClick={() => setIsMenuOpen(false)}>
                 Solutions
               </a>
-              <a href="#pricing" className="text-gray-600 hover:text-gray-900 block px-3 py-2 text-base font-medium">
+              <a href="#pricing" className="text-gray-600 hover:text-gray-900 block px-3 py-2 text-base font-medium" onClick={() => setIsMenuOpen(false)}>
                 Pricing
               </a>
-              <a href="#resources" className="text-gray-600 hover:text-gray-900 block px-3 py-2 text-base font-medium">
+              <a href="#resources" className="text-gray-600 hover:text-gray-900 block px-3 py-2 text-base font-medium" onClick={() => setIsMenuOpen(false)}>
                 Resources
               </a>
-              <Link to="/contact-us" className="text-gray-900 font-medium block px-3 py-2 text-base">
+              <Link to="/contact-us" className="text-gray-900 font-medium block px-3 py-2 text-base" onClick={() => setIsMenuOpen(false)}>
                 Contact us
               </Link>
-              <div className="pt-4 pb-3 border-t border-gray-200">
-                <Link to="/demo" className="w-full text-left text-gray-600 hover:text-gray-900 block px-3 py-2 text-base font-medium">
+              <div className="pt-3 pb-2 border-t border-gray-200 space-y-3">
+                <Link 
+                  to="/demo" 
+                  className="bg-gray-900 text-white px-4 py-3 rounded-md text-sm font-medium hover:bg-gray-800 transition-colors duration-200 block text-center"
+                  onClick={() => setIsMenuOpen(false)}
+                >
                   Request demo
                 </Link>
                 {userLoggedIn ? (
-                  <button onClick={() => setShowLogoutModal(true)} className="w-full mt-2 border border-gray-900 text-gray-900 px-4 py-2 rounded-md text-sm font-medium hover:bg-gray-50 transition-colors duration-200">
+                  <button 
+                    onClick={() => {setShowLogoutModal(true); setIsMenuOpen(false);}} 
+                    className="w-full border border-gray-900 text-gray-900 px-4 py-3 rounded-md text-sm font-medium hover:bg-gray-50 transition-colors duration-200"
+                  >
                     Logout
                   </button>
                 ) : (
-                  <Link to="/login" className="w-full mt-2 border border-gray-900 text-gray-900 px-4 py-2 rounded-md text-sm font-medium hover:bg-gray-50 transition-colors duration-200">
+                  <Link 
+                    to="/login" 
+                    className="w-full border border-gray-900 text-gray-900 px-4 py-3 rounded-md text-sm font-medium hover:bg-gray-50 transition-colors duration-200 block text-center"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
                     Login
                   </Link>
                 )}

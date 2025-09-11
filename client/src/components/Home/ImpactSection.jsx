@@ -107,16 +107,16 @@ const ImpactSection = () => {
             </ScrollAnimation>
 
             {/* Company Results */}
-            <div className="grid md:grid-cols-3 gap-6 flex flex-col h-full">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {results.map((result, index) => (
                 <ScrollAnimation key={index} delay={0.8 + index * 0.2}>
-                  <div className={`${result.color} rounded-xl p-6 hover:shadow-lg transition-shadow duration-300 flex flex-col h-full`}>
-                    <img src={result.logo} alt={result.company} className="w-2/6 h-auto mb-4" />
-                    <h1 className='text-center text-6xl font-bold text-gray-900 mb-2'>{result.chart}</h1>
-                    <h1 className="font-bold text-gray-900 mb-2 text-2xl">
+                  <div className={`${result.color} rounded-xl p-4 sm:p-6 hover:shadow-lg transition-shadow duration-300 flex flex-col h-full`}>
+                    <img src={result.logo} alt={result.company} className="w-1/3 sm:w-2/6 h-auto mb-3 sm:mb-4" />
+                    <h1 className='text-center text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-2'>{result.chart}</h1>
+                    <h1 className="font-bold text-gray-900 mb-2 text-lg sm:text-xl lg:text-2xl">
                       {result.metric}
                     </h1>
-                    <p className="text-gray-600 text-lg flex-grow">
+                    <p className="text-gray-600 text-base sm:text-lg flex-grow">
                       {result.detail}
                     </p>
                   </div>
